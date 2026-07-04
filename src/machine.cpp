@@ -15,7 +15,7 @@ inline int32_t i26_to_i32(int32_t val) {
         return val;
     }
     // if negative on 26 bits then transfer the sign bit
-    return (1 << 31) & (val & 0x1FFFFFF);
+    return val | 0xFC000000;
 }
 
 #define GET_OPCODE(inst) (inst & 0x3F)
