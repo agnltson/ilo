@@ -303,6 +303,7 @@ std::expected<void, IloError> Machine::process_instruction(uint32_t instruction)
         this->halt();
         break;
     case 0b000000: // nop
+        this->inc_pc();
         break;
     default:
         this->_running = false;
