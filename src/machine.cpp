@@ -426,12 +426,12 @@ void Machine::imml(int32_t imm) {
 }
 
 void Machine::jmp(int32_t imm) {
-    this->_pc = this->_pc + 1 + imm;
+    this->_pc = imm;
 }
 
 void Machine::jmpif(int32_t imm) {
     if (this->get_belt(0) == 1) {
-        this->_pc = this->_pc + 1 + imm;
+        this->_pc = imm;
     } else {
         this->_pc += 4;
     }
@@ -439,7 +439,7 @@ void Machine::jmpif(int32_t imm) {
 
 void Machine::call(int32_t imm) {
     this->frame_add();
-    this->_pc = this->_pc + 1 + imm;
+    this->_pc = imm;
 }
 
 void Machine::ret() {
