@@ -4,7 +4,6 @@
 
 enum class IloError {
     NoInputFile,
-    InvalidBinaryMetadata,
     InvalidOpcode,
 };
 

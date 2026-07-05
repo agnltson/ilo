@@ -36,16 +36,6 @@ uint32_t read_u32_le(std::ifstream& file) {
            static_cast<uint32_t>(bytes[2]) << 16 | static_cast<uint32_t>(bytes[3]) << 24;
 }
 
-int check_validity(std::ifstream& file) {
-    if (file.peek() != EOF) {
-        uint32_t magic_code = read_u32_le(file);
-        if (magic_code == MAGIC_CODE) {
-            return 0;
-        }
-    }
-    return 1;
-}
-
 std::expected<void, IloError> Machine::load_program(std::string binary_path) {
     std::ifstream file(binary_path, std::ios::binary);
     if (!file) {
@@ -53,10 +43,6 @@ std::expected<void, IloError> Machine::load_program(std::string binary_path) {
     }
 
     size_t i = 0;
-    int err = check_validity(file);
-    if (err) {
-        return std::unexpected(IloError::InvalidBinaryMetadata);
-    }
     while (file.peek() != EOF) {
         uint32_t value = read_u32_le(file);
         if (file) {
@@ -65,7 +51,7 @@ std::expected<void, IloError> Machine::load_program(std::string binary_path) {
         }
     }
 #ifdef DBG
-    this->dump_mem("mem.html");
+    this->dump_mem("loaded_mem.html");
 #endif // DBG
     return {};
 }
@@ -88,6 +74,10 @@ void Machine::run() {
         this->debug();
 #endif // DBG
     }
+
+#ifdef DBG
+    this->dump_mem("end_mem.html");
+#endif // DBG
 }
 
 void Machine::display() {
